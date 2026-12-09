@@ -1,17 +1,982 @@
-﻿# 1. Create a clean project folder in Downloads
-New-Item -ItemType Directory -Force -Path "$HOME\Downloads\LockStrikeTechnologies1.1" | Out-Null
-Set-Location "$HOME\Downloads\LockStrikeTechnologies1.1"
+﻿<!DOCTYPE html>
+<html lang="en-KE" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LockStrike Technologies | Websites, Apps &amp; ERP Systems · Nairobi, Kenya</title>
+  <meta name="description" content="LockStrike Technologies builds political & campaign websites, business apps, enterprise ERPs, mobile applications, branding and managed rented cloud servers in Kenya." />
+  <meta name="theme-color" content="#FFFFFF" />
 
-# 2. Save the copied HTML from your clipboard into index.html
-Get-Clipboard -Raw | Set-Content -Path ".\index.html" -Encoding UTF8
+  <!-- Custom LockStrike Geometric Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='34' fill='%23111111'/%3E%3Cg transform='translate(34,34) scale(.92)'%3E%3Cpath d='M100 0 L36 20 L80 64 Z' fill='%23e8112d'/%3E%3Cpath d='M0.3 88.3 L54.3 34.3 L65.7 45.7 L11.7 99.7 Z' fill='%23fff'/%3E%3Cpath d='M11 88 L84 88 L72 100 L11 100 Z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E" />
 
-# Verify index.html was saved properly (should show a size over 20,000 bytes)
-Get-Item .\index.html | Select-Object Name, Length
+  <!-- Google Fonts: Plus Jakarta Sans & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-# 3. Initialize Git, commit, and push to kipkorirfelix/LockStrikeTechnologies1.1
-git init
-git add index.html
-git commit -m "Launch LockStrike Technologies website"
-git branch -M main
-git remote add origin https://github.com/kipkorirfelix/LockStrikeTechnologies1.1.git
-git push -u origin main
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            brand: ['Montserrat', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            hwBlack: '#111111',
+            hwGray: '#F5F5F7',
+            hwMuted: '#6E6E73',
+            strikeRed: '#E8112D',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: #111111;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: #E8112D;
+      color: #FFFFFF;
+    }
+
+    .btn-pill-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.65rem;
+      border-radius: 9999px;
+      background-color: #111111;
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-pill-dark:hover {
+      background-color: #333333;
+    }
+
+    .btn-pill-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.65rem;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      color: #111111;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-pill-light:hover {
+      background-color: #F2F2F2;
+    }
+
+    .btn-text-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: gap 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-text-arrow:hover {
+      gap: 0.6rem;
+      opacity: 0.78;
+    }
+
+    .showcase-panel {
+      position: relative;
+      overflow: hidden;
+      background-color: #F5F5F7;
+    }
+    .showcase-panel img.bg-cover-img {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .showcase-panel:hover img.bg-cover-img {
+      transform: scale(1.025);
+    }
+
+    .cat-tab {
+      position: relative;
+      padding: 0.75rem 0.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #6E6E73;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+    .cat-tab:hover {
+      color: #111111;
+    }
+    .cat-tab.active {
+      color: #111111;
+    }
+    .cat-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: #111111;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .showcase-panel img.bg-cover-img { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#E8112D] focus:text-white focus:px-4 focus:py-2 focus:rounded-full text-sm font-semibold">
+    Skip to content
+  </a>
+
+  <!-- ==================== 1. TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200/80">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-10">
+        <a href="#home" class="flex items-center gap-2.5 focus:outline-none" aria-label="LockStrike Technologies Home">
+          <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" rx="20" fill="#111111"></rect>
+            <g transform="translate(18,18) scale(0.64)">
+              <path d="M100 0 L36 20 L80 64 Z" fill="#e8112d"></path>
+              <path d="M0.3 88.3 L54.3 34.3 L65.7 45.7 L11.7 99.7 Z" fill="#ffffff"></path>
+              <path d="M11 88 L84 88 L72 100 L11 100 Z" fill="#ffffff"></path>
+            </g>
+          </svg>
+          <span class="font-brand font-extrabold text-base tracking-[0.07em] text-[#111111]">
+            <span class="text-[#E8112D]">LOCK</span>STRIKE
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#111111]" aria-label="Primary Solutions">
+          <a href="#flagship-web" class="hover:text-[#E8112D] transition-colors">Websites</a>
+          <a href="#flagship-erp" class="hover:text-[#E8112D] transition-colors">Cloud ERP</a>
+          <a href="#solutions-split" class="hover:text-[#E8112D] transition-colors">Mobile Apps</a>
+          <a href="#solutions-split" class="hover:text-[#E8112D] transition-colors">Cloud Servers</a>
+          <a href="#more-in-store" class="hover:text-[#E8112D] transition-colors">All Solutions</a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#111111]">
+        <a href="#organisations" class="hover:text-[#E8112D] transition-colors">Organisations</a>
+        <a href="#about" class="hover:text-[#E8112D] transition-colors">About</a>
+        <a href="#contact" class="hover:text-[#E8112D] transition-colors">Contact</a>
+        <a id="nav-portfolio-link" href="https://felix.lockstriketechnologies.co.ke" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-4 py-2 rounded-full bg-[#111111] text-white hover:bg-neutral-800 transition-colors">
+          Portfolio ↗
+        </a>
+      </div>
+
+      <button id="menu-toggle" type="button" class="lg:hidden p-2 text-[#111111] hover:bg-neutral-100 rounded-lg" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-neutral-200 px-6 py-5 space-y-3">
+      <a href="#flagship-web" class="mobile-nav-link block py-1.5 text-base font-semibold text-[#111111]">Websites &amp; Campaign Platforms</a>
+      <a href="#flagship-erp" class="mobile-nav-link block py-1.5 text-base font-semibold text-[#111111]">Cloud Enterprise ERP</a>
+      <a href="#solutions-split" class="mobile-nav-link block py-1.5 text-base font-semibold text-[#111111]">Mobile Apps &amp; Cloud Servers</a>
+      <a href="#more-in-store" class="mobile-nav-link block py-1.5 text-base font-semibold text-[#111111]">All Solutions</a>
+      <a href="#organisations" class="mobile-nav-link block py-1.5 text-base font-semibold text-[#111111]">Organisations Worked With</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-base font-semibold text-[#E8112D]">Request a Free Quote →</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ==================== 2. FLAGSHIP HERO BANNER 1 ==================== -->
+    <section id="home" class="w-full" aria-labelledby="hero-title">
+      <div id="flagship-web" class="showcase-panel w-full min-h-[540px] sm:min-h-[620px] flex items-center bg-[#111111] text-white">
+        <img
+          src="https://images.unsplash.com/photo-1611348524140-53c9a25263d6?auto=format&fit=crop&w=1920&q=85"
+          alt="Nairobi skyline at dusk"
+          class="bg-cover-img absolute inset-0 w-full h-full object-cover opacity-80"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+
+        <div class="relative z-10 max-w-[1400px] w-full mx-auto px-6 sm:px-12 py-16">
+          <div class="max-w-xl">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#E8112D] mb-3">
+              Nairobi, Kenya · LockStrike Technologies
+            </p>
+            <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white mb-4">
+              Websites, Apps &amp; Cloud ERPs
+            </h1>
+            <p id="hero-tagline" class="text-base sm:text-lg text-neutral-200 leading-relaxed mb-8">
+              Built in Nairobi and hosted on managed rented cloud servers—zero on-premise hardware, fast load speeds, and 24/7 uptime.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="#contact" class="btn-pill-light">
+                Get a Free Quote
+              </a>
+              <button type="button" onclick="openServiceModal(0)" class="btn-text-arrow text-white">
+                Explore Websites &amp; Portals <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CLOUD ENTERPRISE ERP BANNER ==================== -->
+    <section id="flagship-erp" class="w-full pt-3 bg-white" aria-labelledby="erp-banner-title">
+      <div class="showcase-panel w-full min-h-[460px] sm:min-h-[520px] flex items-center bg-[#F5F5F7] text-[#111111]">
+        <img
+          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=85"
+          alt="Enterprise ERP analytics dashboard"
+          loading="lazy"
+          class="bg-cover-img absolute inset-0 w-full h-full object-cover object-right opacity-55 lg:opacity-75"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#F5F5F7] via-[#F5F5F7]/85 to-transparent"></div>
+
+        <div class="relative z-10 max-w-[1400px] w-full mx-auto px-6 sm:px-12 py-14">
+          <div class="max-w-lg">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#6E6E73] block mb-2">
+              Enterprise Operations
+            </span>
+            <h2 id="erp-banner-title" class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111] mb-3">
+              Cloud Enterprise ERP
+            </h2>
+            <p class="text-base sm:text-lg text-[#6E6E73] leading-relaxed mb-7">
+              Inventory, invoicing, payroll, and live executive reports in one browser dashboard—running 100% on rented cloud servers.
+            </p>
+            <div class="flex flex-wrap items-center gap-5">
+              <button type="button" onclick="openServiceModal(2)" class="btn-pill-dark cursor-pointer">
+                Learn More
+              </button>
+              <a href="#contact" data-svc="Cloud Enterprise ERP Systems" class="svc-req-link btn-text-arrow text-[#111111]">
+                Request ERP Demo <span aria-hidden="true">›</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 2-COLUMN SPLIT SHOWCASE ==================== -->
+    <section id="solutions-split" class="w-full pt-3 bg-white" aria-label="Featured Mobile and Cloud Solutions">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="showcase-panel min-h-[450px] sm:min-h-[500px] flex flex-col justify-between p-8 sm:p-12 bg-[#F5F5F7] text-center">
+          <img
+            src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1100&q=85"
+            alt="Mobile application interface"
+            loading="lazy"
+            class="bg-cover-img absolute inset-0 w-full h-full object-cover object-bottom opacity-55"
+          />
+          <div class="absolute inset-0 bg-gradient-to-b from-[#F5F5F7]/95 via-[#F5F5F7]/75 to-transparent"></div>
+          <div class="relative z-10 max-w-md mx-auto">
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] mb-2">
+              Mobile Applications
+            </h3>
+            <p class="text-sm sm:text-base text-[#111111]/80 mb-5">
+              Offline-ready Android &amp; iOS apps with M-Pesa STK Push and live cloud sync.
+            </p>
+            <button type="button" onclick="openServiceModal(3)" class="btn-text-arrow text-[#111111] cursor-pointer">
+              Learn More <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-panel min-h-[450px] sm:min-h-[500px] flex flex-col justify-between p-8 sm:p-12 bg-[#16181D] text-white text-center">
+          <img
+            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1100&q=85"
+            alt="Cloud server infrastructure"
+            loading="lazy"
+            class="bg-cover-img absolute inset-0 w-full h-full object-cover opacity-65"
+          />
+          <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/20"></div>
+          <div class="relative z-10 max-w-md mx-auto">
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+              Managed Rented Cloud Servers
+            </h3>
+            <p class="text-sm sm:text-base text-neutral-100 mb-5">
+              Zero on-premise hardware. Automated daily backups, SSL security, and 24/7 uptime monitoring.
+            </p>
+            <button type="button" onclick="openServiceModal(5)" class="btn-text-arrow text-white cursor-pointer">
+              Learn More <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TABBED SOLUTIONS ==================== -->
+    <section id="more-in-store" class="py-16 sm:py-24 bg-white" aria-labelledby="store-heading">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+        <h2 id="store-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] text-center mb-6">
+          What We Build
+        </h2>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 border-b border-neutral-200 mb-10" role="tablist" aria-label="Solution Categories">
+          <button type="button" role="tab" aria-selected="true" data-tab="0" class="cat-tab active">
+            Websites &amp; Campaigns
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="1" class="cat-tab">
+            Business &amp; E-Commerce
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="2" class="cat-tab">
+            Cloud ERP &amp; Mobile
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="3" class="cat-tab">
+            Branding, SEO &amp; Cloud
+          </button>
+        </div>
+
+        <div id="tab-stage" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ORGANISATIONS ==================== -->
+    <section id="organisations" class="py-16 sm:py-20 bg-[#F5F5F7]" aria-labelledby="org-heading">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <h2 id="org-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+            Organisations We’ve Worked With
+          </h2>
+        </div>
+
+        <div id="organisations-list" class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-neutral-300/80 bg-white"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ABOUT & HOW WE WORK ==================== -->
+    <section id="about" class="py-16 sm:py-24 bg-white border-b border-neutral-200" aria-labelledby="about-heading">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#E8112D] block mb-2">
+              About LockStrike
+            </span>
+            <h2 id="about-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] leading-tight mb-4">
+              Nairobi engineering. Rented cloud reliability.
+            </h2>
+            <p id="about-body" class="text-base text-[#6E6E73] leading-relaxed">
+              We build custom websites, mobile apps, and ERP systems in Nairobi and deploy everything on managed rented cloud servers—eliminating on-premise hardware risks.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+            <div class="border-t border-neutral-200 pt-4">
+              <div class="text-xs font-bold text-[#E8112D] mb-1">01 · DISCOVER</div>
+              <h3 class="text-base font-bold text-[#111111] mb-1">Clear Scope</h3>
+              <p class="text-sm text-[#6E6E73]">We map your goals, timeline, and budget before writing a line of code.</p>
+            </div>
+            <div class="border-t border-neutral-200 pt-4">
+              <div class="text-xs font-bold text-[#E8112D] mb-1">02 · DESIGN</div>
+              <h3 class="text-base font-bold text-[#111111] mb-1">Approved Layouts</h3>
+              <p class="text-sm text-[#6E6E73]">You review and sign off on clean, mobile-first interfaces first.</p>
+            </div>
+            <div class="border-t border-neutral-200 pt-4">
+              <div class="text-xs font-bold text-[#E8112D] mb-1">03 · BUILD</div>
+              <h3 class="text-base font-bold text-[#111111] mb-1">Secure Engineering</h3>
+              <p class="text-sm text-[#6E6E73]">Fast development with M-Pesa integration, SSL, and security testing.</p>
+            </div>
+            <div class="border-t border-neutral-200 pt-4">
+              <div class="text-xs font-bold text-[#E8112D] mb-1">04 · CLOUD LAUNCH</div>
+              <h3 class="text-base font-bold text-[#111111] mb-1">Rented Cloud Hosting</h3>
+              <p class="text-sm text-[#6E6E73]">Deployed on managed rented cloud servers with daily backups and 24/7 monitoring.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT & QUOTE FORM ==================== -->
+    <section id="contact" class="py-16 sm:py-24 bg-[#F5F5F7]" aria-labelledby="contact-heading">
+      <div class="max-w-[1140px] mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <h2 id="contact-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] mb-3">
+                Start a Project
+              </h2>
+              <p class="text-base text-[#6E6E73] leading-relaxed">
+                Tell us what you need. Our Nairobi team responds within 24 hours.
+              </p>
+            </div>
+
+            <div class="space-y-4 text-sm border-t border-neutral-300 pt-6">
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">Email</span>
+                <a id="ct-email" href="mailto:felixtyler530@gmail.com" class="font-semibold text-[#111111] hover:text-[#E8112D]">
+                  felixtyler530@gmail.com
+                </a>
+              </div>
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">Phone / WhatsApp</span>
+                <a id="ct-phone" href="tel:+254797751084" class="font-semibold text-[#111111] hover:text-[#E8112D]">
+                  +254 797 751 084
+                </a>
+              </div>
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">Portfolio</span>
+                <a id="ct-portfolio" href="https://felix.lockstriketechnologies.co.ke" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#111111] hover:text-[#E8112D]">
+                  felix.lockstriketechnologies.co.ke ↗
+                </a>
+              </div>
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">Location</span>
+                <span id="ct-location" class="font-semibold text-[#111111]">Nairobi, Kenya</span>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a id="ct-whatsapp" href="https://wa.me/254797751084" target="_blank" rel="noopener noreferrer" class="btn-pill-dark">
+                Chat on WhatsApp ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white p-7 sm:p-10">
+            <form id="cform" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cName" class="block text-xs font-semibold text-[#6E6E73] mb-1.5">Your Name *</label>
+                  <input id="cName" type="text" required placeholder="Grace Mwangi" class="w-full px-4 py-3 bg-[#F5F5F7] text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]" />
+                </div>
+                <div>
+                  <label for="cEmail" class="block text-xs font-semibold text-[#6E6E73] mb-1.5">Your Email *</label>
+                  <input id="cEmail" type="email" required placeholder="grace@organization.co.ke" class="w-full px-4 py-3 bg-[#F5F5F7] text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="cService" class="block text-xs font-semibold text-[#6E6E73] mb-1.5">Solution Needed</label>
+                <select id="cService" class="w-full px-4 py-3 bg-[#F5F5F7] text-sm font-medium text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]"></select>
+              </div>
+
+              <div>
+                <label for="cMsg" class="block text-xs font-semibold text-[#6E6E73] mb-1.5">Project Brief *</label>
+                <textarea id="cMsg" rows="4" required placeholder="Briefly describe what you want to build..." class="w-full px-4 py-3 bg-[#F5F5F7] text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]"></textarea>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+                <button type="submit" class="btn-pill-dark cursor-pointer">
+                  Send Enquiry
+                </button>
+                <span class="text-xs text-[#6E6E73]">Admin editor: <kbd class="font-mono">Ctrl+Shift+A</kbd></span>
+              </div>
+            </form>
+
+            <div id="quote-confirmation" class="hidden space-y-3 py-4">
+              <h3 class="text-lg font-bold text-[#111111]">Enquiry Ready</h3>
+              <p id="quote-confirm-text" class="text-sm text-[#6E6E73]"></p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a id="quote-mailto-btn" href="#" class="btn-pill-dark">Open in Email Client ↗</a>
+                <button type="button" onclick="resetQuoteForm()" class="text-sm font-semibold text-[#6E6E73] hover:text-[#111111] px-3 py-2 cursor-pointer">
+                  Send another
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="bg-white border-t border-neutral-200 text-[#6E6E73] text-sm">
+    <div class="max-w-[1400px] mx-auto px-6 sm:px-12 py-12">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 pb-10 border-b border-neutral-200">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-3">Solutions</h3>
+          <ul id="footer-services-list" class="space-y-2 text-xs sm:text-sm"></ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-3">Company</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><a href="#about" class="hover:text-[#111111]">About LockStrike</a></li>
+            <li><a href="#organisations" class="hover:text-[#111111]">Organisations Worked With</a></li>
+            <li><a id="footer-portfolio-link" href="https://felix.lockstriketechnologies.co.ke" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111]">felix.lockstriketechnologies.co.ke ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-3">Infrastructure</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li>Managed Rented Cloud Servers</li>
+            <li>24/7 Uptime Monitoring</li>
+            <li>Daily Off-Site Backups</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-3">Contact</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li id="foot-location">Nairobi, Kenya</li>
+            <li><a id="foot-email" href="mailto:felixtyler530@gmail.com" class="hover:text-[#111111] break-all">felixtyler530@gmail.com</a></li>
+            <li><a id="foot-phone" href="tel:+254797751084" class="hover:text-[#111111]">+254 797 751 084</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <p>© <span id="foot-year">2026</span> <span id="foot-company">LockStrike Technologies</span>. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <span>Kenya · English</span>
+          <button type="button" onclick="toggleAdmin(true)" class="hover:text-[#111111] cursor-pointer">
+            Edit Content
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DELIVERABLES MODAL ==================== -->
+  <div id="serviceModal" class="hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+    <div class="bg-white w-full max-w-xl p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeServiceModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[#111111] flex items-center justify-center text-sm cursor-pointer" aria-label="Close">
+        ✕
+      </button>
+      <span id="svcModalNum" class="text-xs font-bold uppercase tracking-wider text-[#E8112D] block mb-1">01</span>
+      <h3 id="svcModalTitle" class="text-2xl font-bold text-[#111111] mb-2">Service Title</h3>
+      <p id="svcModalDesc" class="text-sm text-[#6E6E73] leading-relaxed mb-5"></p>
+      
+      <ul id="svcModalPoints" class="space-y-2 text-sm text-[#111111] border-t border-neutral-200 pt-4 mb-6"></ul>
+
+      <div class="flex items-center gap-4">
+        <button type="button" id="svcModalRequestBtn" class="btn-pill-dark cursor-pointer">
+          Request This Solution
+        </button>
+        <button type="button" onclick="closeServiceModal()" class="text-sm font-semibold text-[#6E6E73] hover:text-[#111111] cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN JSON EDITOR ==================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-[90] bg-black/60 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="bg-white w-full max-w-3xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-neutral-200">
+        <h3 id="adminModalTitle" class="font-bold text-lg text-[#111111]">Admin – Edit Website Content</h3>
+        <button id="adminCloseTop" type="button" class="text-neutral-500 hover:text-[#111111] cursor-pointer">✕</button>
+      </div>
+      <label for="adminKey" class="block text-xs font-semibold text-[#6E6E73] mb-1">Admin Key (for POST /api/content)</label>
+      <input id="adminKey" type="password" placeholder="Optional in standalone mode" class="block w-full bg-[#F5F5F7] p-2.5 mb-4 text-sm focus:outline-none" />
+      <label for="adminJson" class="block text-xs font-semibold text-[#6E6E73] mb-1">Content (JSON)</label>
+      <textarea id="adminJson" class="block w-full bg-[#F5F5F7] p-3 text-xs font-mono text-[#111111] focus:outline-none" rows="13"></textarea>
+      <div id="adminMsg" class="text-xs font-semibold my-3 min-h-[18px]"></div>
+      <div class="flex items-center gap-3">
+        <button id="adminSave" type="button" class="btn-pill-dark cursor-pointer">Save &amp; Apply</button>
+        <button id="adminClose" type="button" class="text-sm font-semibold text-[#6E6E73] hover:text-[#111111] px-3 py-2 cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+    const DEFAULT_CONTENT = {
+      company: 'LockStrike Technologies',
+      tagline: 'Built in Nairobi and hosted on managed rented cloud servers—zero on-premise hardware, fast load speeds, and 24/7 uptime.',
+      about: 'We build custom websites, mobile apps, and ERP systems in Nairobi and deploy everything on managed rented cloud servers—eliminating on-premise hardware risks.',
+      services: [
+        {
+          slug: 'political-campaign-websites',
+          title: 'Political & Campaign Websites',
+          description: 'DDoS-hardened campaign websites built for manifesto launches and heavy traffic spikes.',
+          image: 'https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80',
+          points: [
+            'DDoS-hardened rented cloud servers',
+            'Manifesto & county issue hubs',
+            'Volunteer & agent registration forms',
+            'Press room & WhatsApp share cards'
+          ]
+        },
+        {
+          slug: 'business-ecommerce-web-apps',
+          title: 'Business & E-Commerce Web Apps',
+          description: 'Corporate websites, user portals, and online stores with M-Pesa STK Push and card checkout.',
+          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+          points: [
+            'M-Pesa STK Push & card checkout',
+            'Custom admin CMS & live stock sync',
+            'Sub-second mobile load speed',
+            'Role-based staff & member portals'
+          ]
+        },
+        {
+          slug: 'enterprise-erp-systems',
+          title: 'Cloud Enterprise ERP Systems',
+          description: 'Modular cloud ERP software for inventory, invoicing, payroll, and live executive reporting.',
+          image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+          points: [
+            'Multi-branch stock & warehouse control',
+            'Automated invoicing, LPOs & tax reports',
+            'HR, payroll & approval workflows',
+            'Real-time executive KPI dashboards'
+          ]
+        },
+        {
+          slug: 'mobile-applications',
+          title: 'Mobile Applications',
+          description: 'Offline-ready Android and iOS apps for field teams, logistics, and member services.',
+          image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80',
+          points: [
+            'Offline capture with cloud sync',
+            'GPS check-ins & field reporting',
+            'Push & SMS gateway alerts',
+            'Google Play & App Store launch'
+          ]
+        },
+        {
+          slug: 'branding-ui-ux-identity',
+          title: 'Branding & UI/UX Design',
+          description: 'Clean brand identities, campaign kits, and mobile-first interfaces that build instant trust.',
+          image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80',
+          points: [
+            'Logos, typography & brand guides',
+            'Interactive Figma prototypes',
+            'Campaign posters & social kits',
+            'Accessible mobile-first UX'
+          ]
+        },
+        {
+          slug: 'cloud-hosting-seo-support',
+          title: 'Managed Rented Cloud Servers & SEO',
+          description: 'Zero on-premise hardware. Managed rented cloud servers, daily backups, technical SEO, and 24/7 monitoring.',
+          image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+          points: [
+            'Managed rented cloud & VPS servers',
+            '24/7 uptime & daily off-site backups',
+            'Technical SEO & speed optimization',
+            'SSL, firewall & security patching'
+          ]
+        }
+      ],
+      partners: [
+        {
+          name: 'Pictus Labs',
+          sector: 'Agri-Tech & Trade Software',
+          logo: 'https://pictuslabs.com/logoico.png',
+          monogram: 'PL',
+          url: 'https://pictuslabs.com',
+          summary: 'Agri-tech software engineering and cloud trade compliance interfaces.'
+        },
+        {
+          name: 'Zetech University',
+          sector: 'Higher Education',
+          logo: 'https://www.zetech.ac.ke/images/logo.png',
+          monogram: 'ZU',
+          url: 'https://www.zetech.ac.ke',
+          summary: 'Digital web platforms and cloud-hosted student portals.'
+        },
+        {
+          name: 'Kenya School of Agriculture',
+          sector: 'Agricultural Training',
+          logo: 'https://ksa.ac.ke/wp-content/uploads/2023/05/ksa-logo.png',
+          monogram: 'KSA',
+          url: 'https://ksa.ac.ke',
+          summary: 'Institutional web presence and managed rented cloud hosting.'
+        }
+      ],
+      contact: {
+        email: 'felixtyler530@gmail.com',
+        phone: '+254 797 751 084',
+        location: 'Nairobi, Kenya',
+        portfolio: 'https://felix.lockstriketechnologies.co.ke'
+      }
+    };
+
+    const CATEGORY_TABS = [
+      { featured: 0, secondary: [1, 4] },
+      { featured: 1, secondary: [2, 3] },
+      { featured: 2, secondary: [3, 5] },
+      { featured: 5, secondary: [4, 1] }
+    ];
+
+    let content = structuredClone(DEFAULT_CONTENT);
+    let activeTabIndex = 0;
+
+    function renderCategoryTab(tabIdx) {
+      activeTabIndex = tabIdx;
+      const services = content.services || DEFAULT_CONTENT.services;
+      const cfg = CATEGORY_TABS[tabIdx] || CATEGORY_TABS[0];
+      const mainSvc = services[cfg.featured] || services[0];
+      const sub1 = services[cfg.secondary[0]] || services[1];
+      const sub2 = services[cfg.secondary[1]] || services[2];
+
+      document.querySelectorAll('.cat-tab').forEach((btn, i) => {
+        const isAct = i === tabIdx;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', String(isAct));
+      });
+
+      $('tab-stage').innerHTML = `
+        <div class="showcase-panel w-full min-h-[340px] sm:min-h-[390px] flex items-center bg-[#F5F5F7] p-8 sm:p-12">
+          <img src="${esc(mainSvc.image)}" alt="${esc(mainSvc.title)}" class="bg-cover-img absolute inset-0 w-full h-full object-cover object-right opacity-60 sm:opacity-75" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#F5F5F7] via-[#F5F5F7]/85 to-transparent"></div>
+          <div class="relative z-10 max-w-lg">
+            <h3 class="text-2xl sm:text-3xl font-bold text-[#111111] mb-2">${esc(mainSvc.title)}</h3>
+            <p class="text-sm sm:text-base text-[#111111]/80 leading-relaxed mb-6">${esc(mainSvc.description)}</p>
+            <div class="flex flex-wrap items-center gap-4">
+              <button type="button" onclick="openServiceModal(${cfg.featured})" class="btn-pill-dark cursor-pointer">
+                Learn More
+              </button>
+              <a href="#contact" data-svc="${esc(mainSvc.title)}" class="svc-req-link btn-text-arrow text-[#111111]">
+                Get Quote <span aria-hidden="true">›</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${[
+            { svc: sub1, idx: cfg.secondary[0] },
+            { svc: sub2, idx: cfg.secondary[1] }
+          ].map(({ svc, idx }) => `
+            <div class="showcase-panel bg-[#F5F5F7] p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <div class="max-w-sm">
+                <h4 class="text-xl font-bold text-[#111111] mb-1.5">${esc(svc.title)}</h4>
+                <p class="text-sm text-[#6E6E73] leading-relaxed mb-4">${esc(svc.description)}</p>
+                <button type="button" onclick="openServiceModal(${idx})" class="btn-text-arrow text-[#111111] cursor-pointer">
+                  Learn More <span aria-hidden="true">›</span>
+                </button>
+              </div>
+              <img src="${esc(svc.image)}" alt="${esc(svc.title)}" loading="lazy" class="w-full sm:w-44 h-36 object-cover shrink-0 bg-neutral-200" />
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      bindQuotePrefill();
+    }
+
+    function render(c) {
+      const services = c.services || DEFAULT_CONTENT.services;
+      const partners = c.partners || DEFAULT_CONTENT.partners;
+      const ct = c.contact || DEFAULT_CONTENT.contact;
+      const waDigits = String(ct.phone || '+254797751084').replace(/\D/g, '');
+
+      if (c.tagline) $('hero-tagline').textContent = c.tagline;
+      if (c.about) $('about-body').textContent = c.about;
+
+      renderCategoryTab(activeTabIndex);
+
+      $('organisations-list').innerHTML = partners.map(p => `
+        <div class="p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="h-12 mb-5 flex items-center">
+              <img
+                src="${esc(p.logo || '')}"
+                alt="${esc(p.name)} logo"
+                loading="lazy"
+                class="max-h-11 w-auto object-contain"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"
+              />
+              <span style="display:none" class="px-3 py-1.5 bg-[#111111] text-white font-brand font-extrabold text-xs tracking-wider">
+                ${esc(p.monogram || p.name.slice(0, 3).toUpperCase())}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-[#111111]">${esc(p.name)}</h3>
+            <div class="text-xs font-semibold text-[#E8112D] mt-0.5 mb-2">${esc(p.sector || '')}</div>
+            <p class="text-sm text-[#6E6E73] leading-relaxed">${esc(p.summary || '')}</p>
+          </div>
+          ${p.url ? `
+          <div class="pt-5">
+            <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="btn-text-arrow text-[#111111] text-xs">
+              Visit website <span aria-hidden="true">›</span>
+            </a>
+          </div>` : ''}
+        </div>
+      `).join('');
+
+      $('cService').innerHTML = services.map(s => `<option value="${esc(s.title)}">${esc(s.title)}</option>`).join('') + `<option value="Other / Custom Project">Other / Custom Project</option>`;
+      $('footer-services-list').innerHTML = services.map((s, i) => `<li><button type="button" onclick="openServiceModal(${i})" class="hover:text-[#111111] text-left cursor-pointer">${esc(s.title)}</button></li>`).join('');
+
+      $('ct-email').textContent = ct.email;
+      $('ct-email').href = 'mailto:' + ct.email;
+      $('ct-phone').textContent = ct.phone;
+      $('ct-phone').href = 'tel:+' + waDigits;
+      $('ct-portfolio').textContent = ct.portfolio.replace(/^https?:\/\//, '') + ' ↗';
+      $('ct-portfolio').href = ct.portfolio;
+      $('ct-location').textContent = ct.location;
+      $('ct-whatsapp').href = 'https://wa.me/' + waDigits;
+
+      $('nav-portfolio-link').href = ct.portfolio;
+      $('footer-portfolio-link').textContent = ct.portfolio.replace(/^https?:\/\//, '') + ' ↗';
+      $('footer-portfolio-link').href = ct.portfolio;
+
+      $('foot-location').textContent = ct.location;
+      $('foot-email').textContent = ct.email;
+      $('foot-email').href = 'mailto:' + ct.email;
+      $('foot-phone').textContent = ct.phone;
+      $('foot-phone').href = 'tel:+' + waDigits;
+      $('foot-company').textContent = c.company || 'LockStrike Technologies';
+      $('foot-year').textContent = new Date().getFullYear();
+
+      bindQuotePrefill();
+    }
+
+    function bindQuotePrefill() {
+      document.querySelectorAll('.svc-req-link').forEach(link => {
+        link.onclick = () => {
+          const svcTitle = link.getAttribute('data-svc');
+          if (svcTitle) $('cService').value = svcTitle;
+        };
+      });
+    }
+
+    document.querySelectorAll('.cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => renderCategoryTab(Number(btn.dataset.tab)));
+    });
+
+    function openServiceModal(index) {
+      const s = (content.services || [])[index];
+      if (!s) return;
+
+      $('svcModalNum').textContent = '0' + (index + 1);
+      $('svcModalTitle').textContent = s.title;
+      $('svcModalDesc').textContent = s.description;
+      $('svcModalPoints').innerHTML = (s.points || []).map(pt => `
+        <li class="flex items-start gap-2.5">
+          <span class="text-[#E8112D] font-bold">✓</span>
+          <span>${esc(pt)}</span>
+        </li>
+      `).join('');
+
+      $('svcModalRequestBtn').onclick = () => {
+        closeServiceModal();
+        $('cService').value = s.title;
+        $('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => $('cName').focus(), 400);
+      };
+
+      $('serviceModal').classList.remove('hidden');
+      $('serviceModal').classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeServiceModal() {
+      $('serviceModal').classList.add('hidden');
+      $('serviceModal').classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    $('cform').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('cName').value.trim();
+      const email = $('cEmail').value.trim();
+      const service = $('cService').value;
+      const msg = $('cMsg').value.trim();
+      const targetEmail = (content.contact && content.contact.email) || 'felixtyler530@gmail.com';
+
+      const subj = encodeURIComponent(`Quote Request: ${service} — ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\nProject Brief:\n${msg}`);
+      $('quote-confirm-text').textContent = `Thank you, ${name}. Your quote request for "${service}" is ready.`;
+      $('quote-mailto-btn').href = `mailto:${targetEmail}?subject=${subj}&body=${body}`;
+
+      $('cform').classList.add('hidden');
+      $('quote-confirmation').classList.remove('hidden');
+    });
+
+    function resetQuoteForm() {
+      $('cform').reset();
+      $('quote-confirmation').classList.add('hidden');
+      $('cform').classList.remove('hidden');
+    }
+
+    const menuToggle = $('menu-toggle');
+    const mobileMenu = $('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!open));
+      $('icon-open').classList.toggle('hidden', !open);
+      $('icon-close').classList.toggle('hidden', open);
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        $('icon-open').classList.remove('hidden');
+        $('icon-close').classList.add('hidden');
+      });
+    });
+
+    function toggleAdmin(show) {
+      const m = $('adminModal');
+      const open = show === undefined ? m.classList.contains('hidden') : show;
+      m.classList.toggle('hidden', !open);
+      m.classList.toggle('flex', open);
+      if (open) {
+        $('adminJson').value = JSON.stringify(content, null, 2);
+        $('adminMsg').textContent = '';
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        toggleAdmin();
+      } else if (e.key === 'Escape') {
+        toggleAdmin(false);
+        closeServiceModal();
+      }
+    });
+
+    $('adminClose').addEventListener('click', () => toggleAdmin(false));
+    $('adminCloseTop').addEventListener('click', () => toggleAdmin(false));
+    $('serviceModal').addEventListener('click', e => { if (e.target === $('serviceModal')) closeServiceModal(); });
+    $('adminModal').addEventListener('click', e => { if (e.target === $('adminModal')) toggleAdmin(false); });
+
+    $('adminSave').addEventListener('click', async () => {
+      const msg = $('adminMsg');
+      let parsed;
+      try {
+        parsed = JSON.parse($('adminJson').value);
+      } catch (err) {
+        msg.style.color = '#E8112D';
+        msg.textContent = 'Invalid JSON: ' + err.message;
+        return;
+      }
+      content = parsed;
+      render(content);
+      try {
+        const res = await fetch('/api/content', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-key': $('adminKey').value },
+          body: JSON.stringify(parsed)
+        });
+        if (res.ok) {
+          msg.style.color = '#111111';
+          msg.textContent = 'Saved to server & updated.';
+          return;
+        }
+      } catch (_) {}
+      msg.style.color = '#111111';
+      msg.textContent = 'Applied to preview.';
+    });
+
+    render(content);
+    fetch('/api/content')
+      .then(r => (r.ok ? r.json() : null))
+      .then(remote => {
+        if (remote && typeof remote === 'object' && remote.company) {
+          content = { ...DEFAULT_CONTENT, ...remote };
+          render(content);
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
