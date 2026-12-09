@@ -1,0 +1,17 @@
+﻿# 1. Create a clean project folder in Downloads
+New-Item -ItemType Directory -Force -Path "$HOME\Downloads\LockStrikeTechnologies1.1" | Out-Null
+Set-Location "$HOME\Downloads\LockStrikeTechnologies1.1"
+
+# 2. Save the copied HTML from your clipboard into index.html
+Get-Clipboard -Raw | Set-Content -Path ".\index.html" -Encoding UTF8
+
+# Verify index.html was saved properly (should show a size over 20,000 bytes)
+Get-Item .\index.html | Select-Object Name, Length
+
+# 3. Initialize Git, commit, and push to kipkorirfelix/LockStrikeTechnologies1.1
+git init
+git add index.html
+git commit -m "Launch LockStrike Technologies website"
+git branch -M main
+git remote add origin https://github.com/kipkorirfelix/LockStrikeTechnologies1.1.git
+git push -u origin main
